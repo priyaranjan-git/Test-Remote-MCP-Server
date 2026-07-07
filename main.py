@@ -7,12 +7,12 @@ import json
 mcp = FastMCP("Calculator", "A simple calculator plugin for FastMCP.")
 
 @mcp.tool(name="add", description="Add two numbers.")
-def add(a: float, b: float) -> float:
+async def add(a: float, b: float) -> float:
     return a + b
 
 
 @mcp.tool(name="Random_Number", description="Generate a random number between 0 and 100.")
-def random_number(min_val: int =1, max_val: int =100) -> int:
+async def random_number(min_val: int =1, max_val: int =100) -> int:
     """Generate a random number between min_val and max_val.
     Args:
         min_val (int): The minimum value (inclusive).
@@ -24,7 +24,7 @@ def random_number(min_val: int =1, max_val: int =100) -> int:
 
 
 @mcp.resource("info://server")
-def server_info() -> str:
+async def server_info() -> str:
     """Get server information.
     Returns:
         str: A string containing server information.
